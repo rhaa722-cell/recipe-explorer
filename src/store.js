@@ -1,6 +1,6 @@
 import { create } from "zustand";
 
-const URL = "https://dummyjson.com/recipes?limit=50";
+const URL = import.meta.env.VITE_API_URL || "https://dummyjson.com/recipes?limit=50";
 
 export const useStore = create((set, get) => ({
   recipes: [],

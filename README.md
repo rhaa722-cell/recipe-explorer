@@ -1,16 +1,31 @@
-# React + Vite
+# Recipe Explorer 🍲
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Live: https://recipe-explorer-psi.vercel.app
 
-Currently, two official plugins are available:
+A React app to browse, search and filter recipes, save favorites, and submit new recipes with a validated form.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
+- Live data from the DummyJSON Recipes API
+- Search and cuisine filter
+- Favorites using Zustand global state
+- Skeleton loaders, empty states and error handling with retry
+- Multi-field form with client-side validation
+- Responsive on mobile and desktop
 
-## React Compiler
+## Tech Stack
+React (Vite), Tailwind CSS, Zustand, deployed on Vercel
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Setup
+1. Clone the repo: `git clone https://github.com/rhaa722-cell/recipe-explorer.git`
+2. Install dependencies: `npm install`
+3. Create a `.env` file: `VITE_API_URL=https://dummyjson.com/recipes?limit=50`
+4. Run: `npm run dev`
+5. Build for production: `npm run build`
 
-## Expanding the ESLint configuration
+## Environment Variables
+| Name | Description |
+|------|-------------|
+| VITE_API_URL | Recipes API endpoint |
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Performance and SEO
+Lighthouse improvements: page title and meta description, image dimensions and lazy loading, accessible labels and alt text.

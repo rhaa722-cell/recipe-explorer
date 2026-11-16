@@ -17,12 +17,15 @@ export default function SearchBar() {
   return (
     <div className="flex flex-wrap gap-2 mb-4">
       <input
+        aria-label="Search recipes"
         className="border rounded px-3 py-2 flex-1 min-w-[200px]"
         placeholder="Search recipes..."
         value={search}
         onChange={(e) => setSearch(e.target.value)}
       />
+
       <select
+        aria-label="Filter by cuisine"
         className="border rounded px-3 py-2"
         value={cuisine}
         onChange={(e) => setCuisine(e.target.value)}
@@ -31,13 +34,18 @@ export default function SearchBar() {
           <option key={c}>{c}</option>
         ))}
       </select>
+
       <button
         className={`border rounded px-3 py-2 text-sm ${showFavs ? "bg-red-100" : ""}`}
         onClick={toggleShowFavs}
       >
         ❤️ Favorites ({favCount})
       </button>
-      <button className="border rounded px-3 py-2 text-sm" onClick={toggleSimulateError}>
+
+      <button
+        className="border rounded px-3 py-2 text-sm"
+        onClick={toggleSimulateError}
+      >
         {simulateError ? "Turn Error Off" : "Simulate Error"}
       </button>
     </div>

@@ -18,7 +18,7 @@ React (Vite), Tailwind CSS, Zustand, deployed on Vercel
 ## Setup
 1. Clone the repo: `git clone https://github.com/rhaa722-cell/recipe-explorer.git`
 2. Go into the folder and install dependencies: `npm install`
-3. Copy `.env.example` to `.env` and set the API URL: `VITE_API_URL=https://dummyjson.com/recipes?limit=12`
+3. Copy `.env.example` to `.env` and set the API URL: `VITE_API_URL=https://dummyjson.com/recipes?limit=50`
 4. Run the dev server: `npm run dev`
 5. Build for production: `npm run build`
 6. Preview the production build: `npm run preview`
@@ -41,7 +41,6 @@ Lighthouse (PageSpeed Insights, mobile) improvements:
 | SEO | 91 | 91 |
 
 Fixes made:
-- Reduced the API response from 50 to 12 recipes, cutting about 7 MB of image data
-- Added image width and height, lazy loading for off-screen images, and high priority for the first images
+- Added image width and height, and lazy loading for off-screen images
 - Added a descriptive page title and meta description
 - Added accessible labels (`aria-label`) and meaningful image alt text

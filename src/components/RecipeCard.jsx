@@ -1,6 +1,6 @@
 import { useStore } from "../store";
 
-export default function RecipeCard({ recipe }) {
+export default function RecipeCard({ recipe, priority = false }) {
   const isFav = useStore((s) => s.favorites.includes(recipe.id));
   const toggleFavorite = useStore((s) => s.toggleFavorite);
 
@@ -18,7 +18,9 @@ export default function RecipeCard({ recipe }) {
         alt={`${recipe.name}, a ${recipe.cuisine} recipe`}
         width="300"
         height="112"
-        loading="lazy"
+        loading={priority ? "eager" : "lazy"}
+        fetchPriority={priority ? "high" : "auto"}
+        decoding="async"
         className="w-full h-28 object-cover rounded"
       />
       <h2 className="font-semibold mt-2 text-sm">{recipe.name}</h2>

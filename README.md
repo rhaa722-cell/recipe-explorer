@@ -31,14 +31,14 @@ React (Vite), Tailwind CSS, Zustand, deployed on Vercel
 For deployment, add `VITE_API_URL` in Vercel under Project Settings, Environment Variables, then redeploy.
 
 ## Performance and SEO
-Lighthouse (PageSpeed Insights, mobile) improvements:
+Lighthouse (PageSpeed Insights, mobile) results:
 
 | Category | Before | After |
 |----------|--------|-------|
-| Performance | 76 | 98 |
-| Accessibility | 87 | 87 |
+| Performance | 76 | 96 |
+| Accessibility | 87 | 98 |
 | Best Practices | 100 | 100 |
-| SEO | 91 | 91 |
+| SEO | 91 | 100 |
 
 Fixes made:
 - Added image width and height, and lazy loading for off-screen images

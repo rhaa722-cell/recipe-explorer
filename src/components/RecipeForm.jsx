@@ -1,5 +1,4 @@
 import { useState } from "react";
-
 const COUNTRIES = ["Pakistan", "India", "Italy", "Mexico", "USA", "China", "Other"];
 const LEVELS = ["Easy", "Medium", "Hard"];
 const empty = {
@@ -27,13 +26,11 @@ function validate(v) {
   else if (v.image.size > 2 * 1024 * 1024) e.image = "Image must be smaller than 2MB.";
   return e;
 }
-
 export default function RecipeForm({ onToast }) {
   const [values, setValues] = useState(empty);
   const [errors, setErrors] = useState({});
   const [touched, setTouched] = useState({});
   const [submitting, setSubmitting] = useState(false);
-
   const change = (field, value) => {
     const next = { ...values, [field]: value };
     setValues(next);
@@ -43,7 +40,6 @@ export default function RecipeForm({ onToast }) {
     setTouched({ ...touched, [field]: true });
     setErrors(validate(values));
   };
-
   const submit = async (ev) => {
     ev.preventDefault();
     const errs = validate(values);
@@ -66,13 +62,11 @@ export default function RecipeForm({ onToast }) {
       setSubmitting(false);
     }
   };
-
   const show = (f) => touched[f] && errors[f];
   const input = (f) =>
     `w-full border rounded px-3 py-2 ${show(f) ? "border-red-500" : "border-gray-300"}`;
   const Err = ({ f }) =>
     show(f) ? <p className="text-red-600 text-sm mt-1">{errors[f]}</p> : null;
-
   return (
     <form onSubmit={submit} noValidate className="grid gap-4 max-w-2xl">
       <div>
